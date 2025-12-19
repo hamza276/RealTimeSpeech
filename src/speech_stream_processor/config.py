@@ -6,6 +6,15 @@ from pathlib import Path
 from typing import Any
 
 
+def _load_dotenv() -> None:
+    try:
+        from dotenv import load_dotenv
+    except Exception:
+        return
+
+    load_dotenv(override=False)
+
+
 def _env_bool(name: str, default: bool) -> bool:
     raw = os.getenv(name)
     if raw is None:
@@ -108,6 +117,8 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    _load_dotenv()
+
     api_key = os.getenv("DEEPGRAM_API_KEY")
     if not api_key:
         raise RuntimeError(
@@ -141,4 +152,3 @@ def load_settings() -> Settings:
         log_level=_env_str("LOG_LEVEL", "INFO"),
         send_interim=_env_bool("SEND_INTERIM", False),
     )
-
