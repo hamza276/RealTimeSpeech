@@ -7,6 +7,8 @@
 - Broadcasts transcript events over a local WebSocket server for any JS client
 - Includes a modern, responsive JavaScript client with live UI
 
+![Running code](Running-code.png)
+
 ## Architecture
 
 **Concurrency model:** `asyncio` + threads
